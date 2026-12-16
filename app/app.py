@@ -685,33 +685,72 @@ elif page == "Data Analysis":
 # 11. ABOUT PROJECT
 # ==================================================
 
+
 elif page == "About Project":
 
     st.title("ℹ️ About This Project")
 
-    st.markdown(
-        """
-        ## Kathmandu House Price Prediction Using Machine Learning
+    st.markdown("""
+    ## Kathmandu House Price Prediction Using Machine Learning
 
-        This project aims to estimate residential house asking prices
-        in Kathmandu, Nepal, using machine learning techniques.
+    This project aims to estimate residential house asking prices
+    in Kathmandu, Nepal, using supervised machine learning regression
+    techniques.
 
-        The application analyzes historical property listings and
-        estimates asking prices using property characteristics.
-        """
-    )
+    The application analyzes historical property listings and estimates
+    asking prices based on property characteristics.
 
-    st.markdown("---")
+    ---
+    """)
 
     st.subheader("🎯 Project Objectives")
 
     st.markdown("""
     - Analyze residential property listing data.
     - Clean and preprocess the dataset.
-    - Perform Exploratory Data Analysis.
+    - Perform Exploratory Data Analysis (EDA).
     - Engineer useful property features.
     - Train and compare machine learning models.
+    - Evaluate model performance.
     - Develop an interactive house price prediction application.
+    """)
+
+    st.markdown("---")
+
+    st.subheader("📊 Dataset Information")
+
+    st.markdown("""
+    **Dataset:** House Price Dataset Nepal
+
+    **Source:** [Kaggle - House Price Dataset Nepal](https://www.kaggle.com/datasets/nishanpokh/house-price-dataset-nepal)
+
+    - Original dataset: 3,418 records.
+    - Final residential modeling dataset: 1,519 records.
+    - Target variable: `price_npr`.
+    - Learning type: Supervised Learning.
+    - Problem type: Regression.
+    - Prediction output: Estimated house asking price in NPR.
+
+    The dataset includes property information such as location,
+    road access, floor, bedrooms, bathrooms, facing direction,
+    construction year and amenities.
+    """)
+
+    st.markdown("---")
+
+    st.subheader("🧹 Data Preparation")
+
+    st.markdown("""
+    - Removed unsuitable property listings.
+    - Filtered residential properties in Kathmandu.
+    - Cleaned and standardized property information.
+    - Handled missing values using preprocessing pipelines.
+    - Converted property characteristics into numerical and
+      categorical features.
+    - Extracted binary features from property amenities.
+
+    **Note:** Land area and built-up area were excluded because
+    of substantial missing and inconsistent data.
     """)
 
     st.markdown("---")
@@ -719,9 +758,13 @@ elif page == "About Project":
     st.subheader("🤖 Machine Learning Models")
 
     st.markdown("""
+    The following regression algorithms were trained and compared:
+
     1. Linear Regression
     2. Decision Tree Regressor
     3. Random Forest Regressor
+
+    A Dummy Regressor was also used as a baseline model.
     """)
 
     st.markdown("---")
@@ -731,13 +774,62 @@ elif page == "About Project":
     st.markdown("""
     The project follows the CRISP-DM methodology:
 
-    1. Business Understanding
-    2. Data Understanding
-    3. Data Preparation
-    4. Modeling
-    5. Evaluation
-    6. Deployment
+    1. **Business Understanding:** Define the house price estimation problem.
+    2. **Data Understanding:** Explore the dataset and its characteristics.
+    3. **Data Preparation:** Clean data and engineer useful features.
+    4. **Modeling:** Train and compare regression algorithms.
+    5. **Evaluation:** Evaluate models using cross-validation and test metrics.
+    6. **Deployment:** Save the trained pipeline and integrate it
+       into a Streamlit application.
     """)
+
+    st.markdown("---")
+
+    st.subheader("📈 Model Evaluation")
+
+    st.write("Models were evaluated using the following metrics:")
+
+    st.markdown("""
+    - **MAE:** Mean Absolute Error.
+    - **RMSE:** Root Mean Squared Error.
+    - **R²:** Coefficient of Determination.
+    """)
+
+    evaluation_data = pd.DataFrame({
+        "Model": [
+            "Linear Regression",
+            "Decision Tree",
+            "Random Forest"
+        ],
+        "Test MAE (Million NPR)": [
+            13.14, 16.05, 13.42
+        ],
+        "Test RMSE (Million NPR)": [
+            18.93, 23.79, 19.57
+        ],
+        "Test R²": [
+            0.266, -0.161, 0.215
+        ]
+    })
+
+    st.dataframe(
+        evaluation_data,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.success("Selected Model: Random Forest Regressor")
+
+    st.write(
+        "Random Forest was selected because it achieved the lowest "
+        "five-fold cross-validation MAE of approximately NPR 14.39 million."
+    )
+
+    st.info(
+        "Linear Regression achieved a slightly lower test MAE. "
+        "However, model selection was based on cross-validation "
+        "performance rather than the test-set result."
+    )
 
     st.markdown("---")
 
@@ -747,9 +839,26 @@ elif page == "About Project":
     - Python
     - Pandas and NumPy
     - Scikit-learn
-    - Matplotlib
+    - Matplotlib and Seaborn
     - Streamlit
     - Joblib
+    - Docker
+    """)
+
+    st.markdown("---")
+
+    st.subheader("🚀 Application Features")
+
+    st.markdown("""
+    - Home Dashboard
+    - House Price Prediction
+    - Model Comparison
+    - Data Analysis
+    - About Project
+
+    The application loads a saved machine learning pipeline
+    and generates estimated house asking prices from user-provided
+    property characteristics.
     """)
 
     st.markdown("---")
@@ -757,14 +866,25 @@ elif page == "About Project":
     st.subheader("⚠️ Project Limitations")
 
     st.markdown("""
-    - The dataset contains historical asking prices, not verified sale prices.
+    - The dataset contains historical asking prices, not verified
+      transaction prices.
     - Some property features contain missing values.
     - Land area and built-up area are excluded from the current model.
     - The model has limited predictive performance.
-    - Listing prices may change over time and may not represent current market values.
+    - Listing prices may change over time and may not represent
+      current market values.
     - Predictions should not be treated as professional property valuations.
     """)
 
     st.markdown("---")
 
-    
+    st.subheader("📌 Conclusion")
+
+    st.markdown("""
+    This project demonstrates the application of machine learning
+    to a real-world residential property price estimation problem.
+
+    It combines data analysis, feature engineering, regression modeling,
+    model evaluation and application development to create an interactive
+    house price prediction system.
+    """)

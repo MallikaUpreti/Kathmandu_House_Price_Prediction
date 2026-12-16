@@ -1,0 +1,8 @@
+
+services:
+  house-price-app:
+    build: .
+    container_name: kathmandu-house-price-prediction
+    ports:
+      - "8501:8501"
+    restart: unless-stopped

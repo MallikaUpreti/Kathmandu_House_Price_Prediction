@@ -1,8 +1,10 @@
 
 import joblib
 import pandas as pd
+from pathlib import Path
 
 MODEL_PATH = "models/best_model.joblib"
+DATA_PATH = "data/processed/kathmandu_modeling_data.csv"
 
 
 def load_model():
@@ -11,16 +13,9 @@ def load_model():
 
 
 def predict_price(property_features):
-    """
-    Predict a house asking price.
-
-    property_features must contain the same input columns
-    used during model training.
-    """
+    """Predict a house asking price."""
     model = load_model()
-
     input_data = pd.DataFrame([property_features])
-
     prediction = model.predict(input_data)
 
     return float(prediction[0])
@@ -28,16 +23,41 @@ def predict_price(property_features):
 
 if __name__ == "__main__":
 
-    # Use an existing property record to test the saved model.
-    data = pd.read_csv(
-        "data/processed/kathmandu_modeling_data.csv"
-    )
+    # Load the dataset
+    data = pd.read_csv(DATA_PATH)
 
-    sample = data.drop(columns=["price_npr"]).iloc[0].to_dict()
+    # Load the trained model once
+    model = load_model()
 
-    predicted_price = predict_price(sample)
-    actual_price = data.iloc[0]["price_npr"]
+    # Select five actual records
+    sample_data = data.sample(n=5, random_state=42)
 
-    print("Prediction module tested successfully!")
-    print(f"Actual asking price: NPR {actual_price:,.0f}")
-    print(f"Predicted asking price: NPR {predicted_price:,.0f}")
+    # Separate input features and actual prices
+    X_sample = sample_data.drop(columns=["price_npr"])
+    actual_prices = sample_data["price_npr"]
+
+    # Predict prices
+    predictions = model.predict(X_sample)
+
+    # Compare actual and predicted prices
+    results = pd.DataFrame({
+        "Actual_Price_NPR": actual_prices.values,
+        "Predicted_Price_NPR": predictions
+    })
+
+    results["Absolute_Error_NPR"] = (
+        results["Actual_Price_NPR"] -
+        results["Predicted_Price_NPR"]
+    ).abs()
+
+    print("\nHOUSE PRICE PREDICTION VERIFICATION")
+    print("=" * 65)
+
+    print(results.round(0).to_string(index=False))
+
+    print("\nAVERAGE ERROR")
+    print("=" * 65)
+
+    mae = results["Absolute_Error_NPR"].mean()
+
+    print(f"Mean Absolute Error: NPR {mae:,.2f}")
